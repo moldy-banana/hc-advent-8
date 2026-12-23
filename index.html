@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Audio Visualizer</title>
+    <title>adovisualiser</title>
 </head>
 <body>
     <input type="file" id="file" accept="audio/*">
@@ -10,7 +10,20 @@
     <canvas id="canvas" width="800" height="300"></canvas>
 
     <script>
-        // javascript goes here later!
+       const file = document.getElementById("file"); // file uploader
+       const audio = document.getElementById("audio"); // you play audio through this
+       const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
+       const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
+
+       file.onchange = () => { // makes the function run whenever you upload a file
+        if (!file.files.length) return; // only run if a file was selected
+
+        audio.src = URL.createObjectURL(file.files[0]); // turn your audio into usable data for your script
+        };
+
+        let audioCtx; // lets us interact with the browser's audio
+        let analyzer; // the audio analyzer!
+        let data; // frequency data
     </script>
 </body>
 </html>
