@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <title>adovisualiser</title>
     <style>
+        p {
+            font-family: 'Courier New', Courier, monospace;
+            margin-left: 0.4em;
+        }
         .border {
             padding: 0.2em;
         }
@@ -82,12 +86,17 @@
                 <input type="range" min="0" max="100" value="20" class="volume_slider" onchange="setVolume()">
             </div>
         </div>
-
     </div>
     
     
     <canvas id="canvas" width="800" height="300"></canvas>
-
+    <section class="text">
+        <p>
+            brr.... is it cold in here?
+            <p>no wonder everything is blue, white, and black!</p>
+            <p>welcome to my very merry music visualizer...</p>
+        </p>
+    </section>
     <script>
        const file = document.getElementById("file"); // file uploader
        const audio = document.getElementById("audio"); // you play audio through this
@@ -114,7 +123,7 @@
         source.connect(analyzer); // connect analyzer to the audio 
         analyzer.connect(audioCtx.destination); // send to your speakers
 
-        analyzer.fftSize = 128; // scary fast fourier transform, the math that lets this happen
+        analyzer.fftSize = 512; // scary fast fourier transform, the math that lets this happen
 
         data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
 
@@ -131,9 +140,9 @@
     ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
 
     const barWidth = canvas.width / data.length; // define a bar width
-
+    ctx.fillStyle = "#022954"
     for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
-        const height = data[i];
+        const height = (data[i] / 255) * canvas.height;
 
         ctx.fillRect(
             i * barWidth,
